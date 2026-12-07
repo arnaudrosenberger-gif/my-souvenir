@@ -1,0 +1,14 @@
+{
+  "name": "My Memories",
+  "short_name": "Memories",
+  "description": "A private, syncing timeline of your life's souvenirs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1EDE1",
+  "theme_color": "#2E3A33",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

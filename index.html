@@ -1,0 +1,2386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Memories — a timeline of my life</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#2E3A33">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Memories">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%20%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23F1EDE1%22/%3E%20%3Cpath%20d=%22M4%2044%20C%2016%2018,%2032%2014,%2040%2028%20C%2046%2038,%2056%2038,%2062%2022%22%20fill=%22none%22%20stroke=%22%239AA694%22%20stroke-width=%223.5%22%20stroke-linecap=%22round%22/%3E%20%3Ccircle%20cx=%2215%22%20cy=%2231%22%20r=%228%22%20fill=%22%23C99327%22%20stroke=%22%238A6410%22%20stroke-width=%222%22/%3E%20%3Ccircle%20cx=%2240%22%20cy=%2228%22%20r=%227%22%20fill=%22%23F1EDE1%22%20stroke=%22%235B7F93%22%20stroke-width=%223%22%20stroke-dasharray=%224%203%22/%3E%20%3Ccircle%20cx=%2255%22%20cy=%2230%22%20r=%227%22%20fill=%22%23C0687B%22%20stroke=%22%238E4356%22%20stroke-width=%222%22/%3E%20%3C/svg%3E">
+<style>
+  :root {
+    --paper: #F1EDE1;
+    --paper-raised: #FBF9F2;
+    --ink: #2E3A33;
+    --ink-soft: #63705F;
+    --thread: #9AA694;
+    --exact: #C99327;
+    --exact-dark: #8A6410;
+    --estimated: #5B7F93;
+    --danger: #A34A3C;
+    --ok: #3E7A5E;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(46, 58, 51, 0.13);
+    --display-font: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ui-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background:
+      radial-gradient(1100px 500px at 85% -180px, rgba(201,147,39,0.10), transparent 65%),
+      radial-gradient(900px 480px at -120px 110%, rgba(91,127,147,0.10), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--ui-font);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ---------- header ---------- */
+  header.app-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.1rem;
+    padding: 1rem 1.4rem 0.85rem;
+    border-bottom: 1px solid rgba(46,58,51,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  header .brand { display: flex; align-items: center; gap: 0.7rem; }
+  header .brand svg.logo { width: 44px; height: 44px; flex: none; }
+  header .brand h1 {
+    font-family: var(--display-font);
+    font-weight: 600;
+    font-size: 1.75rem;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+  header .brand .tagline {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-style: italic;
+    font-family: var(--display-font);
+    margin-top: -3px;
+  }
+  header .spacer { flex: 1; }
+  .count-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(201,147,39,0.16);
+    border: 1px solid rgba(201,147,39,0.45);
+    color: var(--exact-dark);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .count-pill .n { font-family: var(--display-font); font-weight: 700; font-size: 0.95rem; }
+  header .motif {
+    position: absolute;
+    right: -30px;
+    top: -34px;
+    width: 260px;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  nav.tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+  nav.tabs button {
+    background: none;
+    border: none;
+    font: inherit;
+    color: var(--ink-soft);
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  nav.tabs button:hover { color: var(--ink); background: rgba(46,58,51,0.07); }
+  nav.tabs button.active { background: var(--ink); color: var(--paper-raised); }
+  button:focus-visible, .chip:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--exact);
+    outline-offset: 2px;
+  }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.8rem 1.4rem 0.4rem; }
+  .btn {
+    font: inherit; font-size: 0.9rem;
+    border: 1px solid rgba(46,58,51,0.35);
+    background: var(--paper-raised);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 0.42rem 0.9rem;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.08s ease;
+  }
+  .btn:hover { background: #FFFFFF; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+  .btn.primary:hover { background: #3E4E44; }
+  .btn.danger { color: var(--danger); border-color: var(--danger); background: none; }
+  .btn.danger:hover { background: rgba(163,74,60,0.08); }
+  .btn.small { font-size: 0.8rem; padding: 0.22rem 0.6rem; border-radius: 8px; }
+  .btn[hidden] { display: none; }
+
+  /* ---------- anniversary banner ---------- */
+  .anniv {
+    margin: 0.6rem 1.4rem 0;
+    background: linear-gradient(100deg, rgba(201,147,39,0.16), rgba(197,123,78,0.12));
+    border: 1px solid rgba(201,147,39,0.45);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.9rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    font-size: 0.9rem;
+  }
+  .anniv svg { width: 26px; height: 26px; flex: none; margin-top: 1px; }
+  .anniv .anniv-title { font-family: var(--display-font); font-weight: 600; }
+  .anniv a { color: var(--exact-dark); cursor: pointer; text-decoration: underline; }
+  .anniv .close { margin-left: auto; background: none; border: none; cursor: pointer; color: var(--ink-soft); font-size: 1rem; padding: 0 0.3rem; }
+
+  main { padding: 0.4rem 1.4rem 3rem; }
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ---------- shared chips ---------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: rgba(46,58,51,0.08);
+    color: var(--ink);
+    margin: 2px 4px 2px 0;
+    white-space: nowrap;
+  }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .chip.chapter-chip { color: #FFFFFF; }
+
+  .badge {
+    display: inline-block; font-size: 0.68rem; padding: 1px 8px;
+    border-radius: 999px; vertical-align: 2px; margin-left: 6px; letter-spacing: 0.03em;
+  }
+  .badge.exact { background: rgba(201,147,39,0.2); color: var(--exact-dark); }
+  .badge.estimated { background: rgba(91,127,147,0.18); color: #3E6377; }
+
+  /* ---------- timeline ---------- */
+  .timeline-card {
+    background: var(--paper-raised);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.6rem 0.6rem 0.2rem;
+  }
+  .timeline-controls { display: flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.5rem 0.5rem; flex-wrap: wrap; }
+  .timeline-controls .hint { color: var(--ink-soft); font-size: 0.78rem; margin-left: auto; }
+  #timelineWrap { position: relative; }
+  #timelineSvg { display: block; width: 100%; height: 380px; cursor: grab; touch-action: none; border-radius: 8px; }
+  #timelineSvg.dragging { cursor: grabbing; }
+  .bead { cursor: pointer; }
+  .bead circle.core { transition: r 0.12s ease; }
+  .bead:hover circle.core, .bead:focus circle.core { r: 9; }
+  .bead text { font-family: var(--ui-font); font-size: 11.5px; fill: var(--ink); pointer-events: none; }
+  .legend { display: flex; gap: 1rem 1.2rem; padding: 0.4rem 0.6rem 0.6rem; font-size: 0.78rem; color: var(--ink-soft); flex-wrap: wrap; }
+  .legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .legend .dot.exact { background: var(--exact); }
+  .legend .dot.estimated { background: none; border: 2px solid var(--estimated); width: 8px; height: 8px; }
+  .legend .swatch { display: inline-block; width: 14px; height: 9px; border-radius: 3px; margin-right: 5px; }
+
+  #tooltip {
+    position: absolute; max-width: 290px;
+    background: var(--ink); color: var(--paper-raised);
+    border-radius: 8px; padding: 0.55rem 0.75rem;
+    font-size: 0.8rem; line-height: 1.4;
+    pointer-events: none; opacity: 0; transition: opacity 0.1s ease;
+    z-index: 30; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+  }
+  #tooltip.visible { opacity: 1; }
+  #tooltip .t-title { font-family: var(--display-font); font-size: 0.95rem; margin-bottom: 2px; }
+  #tooltip .t-date { color: #CBD5C9; font-size: 0.72rem; margin-bottom: 4px; }
+  #tooltip .t-people { color: #E8D9AE; font-size: 0.72rem; margin-top: 5px; }
+
+  .empty-state {
+    text-align: center; color: var(--ink-soft);
+    padding: 3rem 1rem;
+    font-family: var(--display-font); font-style: italic; font-size: 1.05rem;
+  }
+
+  /* ---------- story (vertical) view ---------- */
+  .story-wrap { max-width: 720px; margin: 0.8rem auto 0; position: relative; }
+  .story-thread {
+    position: absolute; left: 19px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--thread); border-radius: 2px;
+  }
+  .story-year {
+    position: relative;
+    margin: 1.6rem 0 0.7rem;
+    padding-left: 56px;
+    font-family: var(--display-font);
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+  .story-year::before {
+    content: "";
+    position: absolute; left: 13px; top: 0.55em;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--thread);
+  }
+  .story-year .year-chapters { font-size: 0.75rem; font-family: var(--ui-font); font-weight: 400; margin-left: 8px; vertical-align: 3px; }
+  .story-item {
+    position: relative;
+    margin: 0 0 1rem;
+    padding-left: 56px;
+  }
+  .story-item::before {
+    content: "";
+    position: absolute; left: 15px; top: 14px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--bead, var(--exact)); border: 2px solid var(--paper-raised);
+    box-shadow: 0 0 0 1px var(--bead-dark, var(--exact-dark));
+  }
+  .story-item.estimated::before {
+    background: var(--paper-raised);
+    box-shadow: 0 0 0 2px var(--bead, var(--estimated));
+  }
+  .story-card {
+    background: var(--paper-raised);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.85rem 1.05rem;
+    border-left: 5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+  .story-card:hover { transform: translateX(3px); }
+  .story-card h3 { margin: 0 0 0.1rem; font-family: var(--display-font); font-size: 1.12rem; }
+  .story-card .date { font-size: 0.76rem; color: var(--ink-soft); margin-bottom: 0.45rem; }
+  .story-card .content { white-space: pre-wrap; font-size: 0.9rem; }
+  .story-card .meta { margin-top: 0.5rem; }
+
+  /* ---------- list view ---------- */
+  .list-controls { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-top: 0.4rem; }
+  .list-controls input[type="search"], .list-controls select {
+    font: inherit; font-size: 0.9rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid rgba(46,58,51,0.3);
+    border-radius: var(--radius);
+    background: var(--paper-raised);
+  }
+  .list-controls input[type="search"] { min-width: 210px; }
+  .list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 0.8rem; margin-top: 0.8rem; }
+  .souvenir-card {
+    background: var(--paper-raised);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    border-top: 4px solid var(--exact);
+    transition: transform 0.1s ease;
+  }
+  .souvenir-card.estimated { border-top-color: var(--estimated); border-top-style: dashed; }
+  .souvenir-card:hover { transform: translateY(-2px); }
+  .souvenir-card h3 { margin: 0 0 0.15rem; font-family: var(--display-font); font-size: 1.08rem; }
+  .souvenir-card .date { font-size: 0.76rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
+  .souvenir-card p { margin: 0 0 0.3rem; font-size: 0.85rem; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ---------- random view ---------- */
+  .random-stage { max-width: 640px; margin: 1.4rem auto; text-align: center; }
+  .random-card {
+    background: var(--paper-raised);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.6rem 1.8rem 1.4rem;
+    text-align: left;
+    animation: drawCard 0.35s ease;
+    border-top: 5px solid var(--exact);
+  }
+  @keyframes drawCard {
+    from { opacity: 0; transform: translateY(8px) rotate(-0.5deg); }
+    to { opacity: 1; transform: none; }
+  }
+  .random-card h2 { font-family: var(--display-font); margin: 0 0 0.2rem; }
+  .random-card .date { color: var(--ink-soft); font-size: 0.85rem; margin-bottom: 0.9rem; }
+  .random-card .content { white-space: pre-wrap; font-size: 0.95rem; }
+  .random-card .meta { margin-top: 0.8rem; }
+  .random-stage .btn { margin-top: 1.2rem; }
+
+  /* ---------- settings view ---------- */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+    margin-top: 0.6rem;
+    max-width: 920px;
+  }
+  .settings-card {
+    background: var(--paper-raised);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.1rem 1.3rem 1.3rem;
+  }
+  .settings-card h2 { font-family: var(--display-font); font-size: 1.2rem; margin: 0 0 0.3rem; }
+  .settings-hint { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.8rem; }
+  .settings-sub { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(46,58,51,0.1); }
+  .settings-sub > label { display: block; font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 0.3rem; }
+  .redirect-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .redirect-row code {
+    background: rgba(46,58,51,0.07);
+    padding: 0.35rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    word-break: break-all;
+  }
+  .sync-status {
+    font-size: 0.9rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    background: rgba(46,58,51,0.06);
+    margin-bottom: 0.7rem;
+  }
+  .sync-status.sync-ready { background: rgba(62,122,94,0.12); color: var(--ok); }
+  .sync-status.sync-syncing { background: rgba(91,127,147,0.14); color: var(--estimated); }
+  .sync-status.sync-offline, .sync-status.sync-needs-reauth { background: rgba(201,147,39,0.16); color: var(--exact-dark); }
+  .sync-status.sync-error { background: rgba(163,74,60,0.12); color: var(--danger); }
+  #syncErrorDetails summary { cursor: pointer; font-size: 0.85rem; color: var(--danger); }
+  #syncErrorRaw {
+    white-space: pre-wrap; font-size: 0.78rem;
+    background: rgba(46,58,51,0.06); padding: 0.5rem; border-radius: 8px;
+    max-height: 160px; overflow: auto; margin: 0.4rem 0 0;
+  }
+
+  /* ---------- dialogs ---------- */
+  dialog {
+    border: none; border-radius: var(--radius);
+    background: var(--paper-raised); color: var(--ink);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    padding: 0; width: min(580px, 92vw);
+  }
+  dialog::backdrop { background: rgba(46,58,51,0.5); }
+  .dialog-body { padding: 1.3rem 1.5rem 1.4rem; max-height: 85vh; overflow: auto; }
+  dialog h2 { font-family: var(--display-font); margin: 0 0 1rem; font-size: 1.35rem; }
+  .field { margin-bottom: 0.9rem; }
+  .field label { display: block; font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 0.25rem; }
+  .field input[type="text"], .field input[type="date"], .field textarea {
+    width: 100%; font: inherit; font-size: 0.95rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid rgba(46,58,51,0.3);
+    border-radius: 8px; background: #FFFFFF; color: var(--ink);
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field.checkbox { display: flex; align-items: center; gap: 0.5rem; }
+  .field.checkbox label { margin: 0; color: var(--ink); font-size: 0.9rem; }
+  .field .row { display: flex; gap: 0.6rem; }
+  .field .row > * { flex: 1; }
+  .dialog-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1.1rem; flex-wrap: wrap; }
+
+  /* people tag input with search */
+  .tag-field { position: relative; }
+  .tag-input {
+    display: flex; flex-wrap: wrap; gap: 5px;
+    padding: 5px 6px;
+    border: 1px solid rgba(46,58,51,0.3);
+    border-radius: 8px; background: #FFFFFF;
+    cursor: text; min-height: 40px; align-items: center;
+  }
+  .tag-input:focus-within { border-color: var(--ink); }
+  .tag-input .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--ink); color: var(--paper-raised);
+    border-radius: 999px; padding: 2px 6px 2px 11px;
+    font-size: 0.8rem;
+  }
+  .tag-input .tag button {
+    background: rgba(255,255,255,0.18); color: inherit;
+    border: none; border-radius: 50%;
+    width: 17px; height: 17px; line-height: 1;
+    font-size: 0.7rem; cursor: pointer; padding: 0;
+  }
+  .tag-input .tag button:hover { background: rgba(255,255,255,0.35); }
+  .tag-input input {
+    flex: 1; min-width: 110px;
+    border: none; outline: none; font: inherit; font-size: 0.9rem;
+    padding: 4px 2px; background: transparent; color: var(--ink);
+  }
+  .combo-list {
+    position: absolute; left: 0; right: 0; top: calc(100% + 3px);
+    background: #FFFFFF;
+    border: 1px solid rgba(46,58,51,0.28);
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+    max-height: 180px; overflow: auto; z-index: 40;
+  }
+  .combo-list .opt {
+    padding: 0.42rem 0.75rem;
+    font-size: 0.88rem; cursor: pointer;
+  }
+  .combo-list .opt.active, .combo-list .opt:hover { background: rgba(201,147,39,0.15); }
+  .combo-list .opt.new-person { color: var(--exact-dark); font-style: italic; border-top: 1px solid rgba(46,58,51,0.1); }
+  .combo-list .none { padding: 0.42rem 0.75rem; font-size: 0.82rem; color: var(--ink-soft); font-style: italic; }
+
+  .field .err {
+    color: var(--danger);
+    font-size: 0.78rem;
+    margin-top: 4px;
+  }
+
+  /* people & chapter managers */
+  .manage-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .manage-list li {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.45rem 0.2rem;
+    border-bottom: 1px solid rgba(46,58,51,0.1);
+    font-size: 0.92rem;
+  }
+  .manage-list li .grow { flex: 1; min-width: 0; }
+  .manage-list li .sub { font-size: 0.74rem; color: var(--ink-soft); }
+  .manage-list .swatch { width: 16px; height: 16px; border-radius: 5px; flex: none; }
+  .add-row { display: flex; gap: 0.5rem; }
+  .add-row input[type="text"] {
+    flex: 1; font: inherit; font-size: 0.92rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid rgba(46,58,51,0.3); border-radius: 8px; background: #FFFFFF;
+  }
+  .swatch-picker { display: flex; gap: 7px; flex-wrap: wrap; }
+  .swatch-picker button {
+    width: 30px; height: 30px; border-radius: 8px;
+    border: 2px solid transparent; cursor: pointer; padding: 0;
+  }
+  .swatch-picker button.selected { border-color: var(--ink); box-shadow: 0 0 0 2px var(--paper-raised) inset; }
+
+  #viewDialog .date { color: var(--ink-soft); font-size: 0.85rem; margin: -0.6rem 0 0.8rem; }
+  #viewDialog .content { white-space: pre-wrap; font-size: 0.95rem; max-height: 60vh; overflow: auto; }
+  #viewDialog .meta { margin-top: 0.8rem; }
+
+  .conflict-row { display: flex; gap: 0.8rem; margin: 0.8rem 0 0.4rem; flex-wrap: wrap; }
+  .conflict-option {
+    flex: 1; min-width: 180px;
+    background: rgba(46,58,51,0.06);
+    border-radius: 8px;
+    padding: 0.7rem 0.85rem;
+  }
+  .conflict-option .sub { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.2rem; }
+
+  #toast {
+    position: fixed; bottom: 1.2rem; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--paper-raised);
+    padding: 0.5rem 1.05rem; border-radius: 999px; font-size: 0.85rem;
+    opacity: 0; transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none; z-index: 100;
+    max-width: 90vw; text-align: center;
+  }
+  #toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer.app-footer {
+    text-align: center; color: var(--ink-soft);
+    font-size: 0.75rem; padding: 0 1rem 1.6rem;
+    font-family: var(--display-font); font-style: italic;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+  @media (max-width: 640px) {
+    header.app-header { padding: 0.9rem 1rem 0.7rem; }
+    header .motif { display: none; }
+    main { padding: 0.4rem 0.8rem 2rem; }
+    #timelineSvg { height: 320px; }
+    .story-wrap { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- shared decorative defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="beadThread">
+      <path d="M4 40 C 14 10, 30 8, 40 22 C 48 34, 62 36, 72 18" fill="none" stroke="#9AA694" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="27" r="5.5" fill="#C99327" stroke="#8A6410" stroke-width="1.2"/>
+      <circle cx="40" cy="22" r="5" fill="#FBF9F2" stroke="#5B7F93" stroke-width="2" stroke-dasharray="3 2"/>
+      <circle cx="64" cy="26" r="5.5" fill="#C0687B" stroke="#8E4356" stroke-width="1.2"/>
+      <path d="M24 14 l2.2 4.4 4.8.6-3.5 3.3.9 4.7-4.4-2.3-4.4 2.3.9-4.7-3.5-3.3 4.8-.6z" fill="#C99327" opacity="0.75" transform="scale(0.55) translate(18 -2)"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="app-header">
+  <svg class="motif" viewBox="0 0 260 120" aria-hidden="true">
+    <path d="M-10 95 C 40 30, 90 25, 130 60 C 165 90, 215 92, 265 35" fill="none" stroke="#9AA694" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="40" cy="59" r="8" fill="#C99327" stroke="#8A6410" stroke-width="1.4"/>
+    <circle cx="90" cy="38" r="7" fill="#FBF9F2" stroke="#5B7F93" stroke-width="2.4" stroke-dasharray="4 2.5"/>
+    <circle cx="150" cy="72" r="8" fill="#C0687B" stroke="#8E4356" stroke-width="1.4"/>
+    <circle cx="205" cy="70" r="7" fill="#4E8F86" stroke="#2F5F58" stroke-width="1.4"/>
+    <circle cx="243" cy="46" r="6" fill="#7C6AA6" stroke="#54487A" stroke-width="1.4"/>
+  </svg>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 76 48" aria-hidden="true"><use href="#beadThread"/></svg>
+    <div>
+      <h1>My Memories</h1>
+      <span class="tagline">a timeline of my life, one memory at a time</span>
+    </div>
+  </div>
+  <span class="spacer"></span>
+  <span class="count-pill" id="countPill" title="Total souvenirs in your database">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="#C99327" stroke="#8A6410" stroke-width="1.2"/></svg>
+    <span class="n" id="countNumber">0</span><span id="countWord">souvenirs</span>
+  </span>
+  <nav class="tabs" aria-label="Views">
+    <button class="active" data-view="timeline">Timeline</button>
+    <button data-view="story">Story</button>
+    <button data-view="list">All souvenirs</button>
+    <button data-view="random">Random</button>
+    <button data-view="settings">Data &amp; settings</button>
+  </nav>
+</header>
+
+<div class="toolbar">
+  <button class="btn primary" id="addBtn">+ Add a souvenir</button>
+  <button class="btn" id="peopleBtn">People</button>
+  <button class="btn" id="chaptersBtn">Chapters</button>
+</div>
+
+<div class="anniv" id="annivBanner" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="13" r="8" fill="none" stroke="#8A6410" stroke-width="1.6"/>
+    <path d="M12 13 V8.5 M12 13 l3 2.2" stroke="#8A6410" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    <path d="M9 3.5 h6" stroke="#8A6410" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M12 3.5 v2" stroke="#8A6410" stroke-width="1.6"/>
+  </svg>
+  <div>
+    <div class="anniv-title">On this day</div>
+    <div id="annivBody"></div>
+  </div>
+  <button class="close" id="annivClose" title="Dismiss" aria-label="Dismiss anniversary banner">✕</button>
+</div>
+
+<main>
+  <!-- Timeline -->
+  <section id="view-timeline" class="view active">
+    <div class="timeline-card">
+      <div class="timeline-controls">
+        <button class="btn small" id="zoomIn" title="Zoom in">＋</button>
+        <button class="btn small" id="zoomOut" title="Zoom out">－</button>
+        <button class="btn small" id="zoomFit" title="Fit all souvenirs">Fit all</button>
+        <span class="hint">Scroll to zoom · drag to pan · hover a bead to preview · click to open</span>
+      </div>
+      <div id="timelineWrap">
+        <svg id="timelineSvg" role="img" aria-label="Life timeline"></svg>
+        <div id="tooltip" role="tooltip"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div id="timelineEmpty" class="empty-state" hidden>
+      Your timeline is waiting for its first memory. Add a souvenir to begin.
+    </div>
+  </section>
+
+  <!-- Story (vertical reading) -->
+  <section id="view-story" class="view">
+    <div class="story-wrap">
+      <div class="story-thread" aria-hidden="true"></div>
+      <div id="storyBody"></div>
+    </div>
+    <div id="storyEmpty" class="empty-state" hidden>Nothing to read yet — your story starts with the first souvenir.</div>
+  </section>
+
+  <!-- List -->
+  <section id="view-list" class="view">
+    <div class="list-controls">
+      <input type="search" id="searchBox" placeholder="Search title or content…">
+      <select id="personFilter" aria-label="Filter by person"><option value="">Everyone</option></select>
+      <select id="chapterFilter" aria-label="Filter by chapter"><option value="">All chapters</option></select>
+      <span id="countLabel" style="color: var(--ink-soft); font-size: 0.85rem;"></span>
+    </div>
+    <div class="list-grid" id="listGrid"></div>
+    <div id="listEmpty" class="empty-state" hidden>No souvenirs yet — add your first one above.</div>
+  </section>
+
+  <!-- Random -->
+  <section id="view-random" class="view">
+    <div class="random-stage">
+      <div id="randomHolder"></div>
+      <button class="btn primary" id="randomBtn">Draw a random souvenir</button>
+    </div>
+  </section>
+
+  <!-- Data & settings -->
+  <section id="view-settings" class="view">
+    <div class="settings-grid">
+      <div class="settings-card">
+        <h2>Sync with OneDrive</h2>
+        <p class="settings-hint">Keep your memories backed up and the same on every device, signed in with your personal Microsoft account. Everything still works offline — changes sync as soon as you're back online.</p>
+        <div class="sync-status" id="syncStatus">Starting…</div>
+        <div class="dialog-actions" style="justify-content:flex-start; margin-top:0;">
+          <button class="btn primary" id="signInBtn" hidden>Sign in with Microsoft</button>
+          <button class="btn" id="syncNowBtn" hidden>Sync now</button>
+          <button class="btn" id="reauthBtn" hidden>Reconnect</button>
+          <button class="btn" id="signOutBtn" hidden>Sign out</button>
+        </div>
+        <details id="syncErrorDetails" hidden style="margin-top:0.7rem;">
+          <summary>Technical details</summary>
+          <p id="syncErrorMsg" style="font-size:0.85rem; margin:0.4rem 0 0.2rem;"></p>
+          <pre id="syncErrorRaw"></pre>
+        </details>
+
+        <div class="settings-sub">
+          <label for="redirectUriText">Redirect address for Entra</label>
+          <div class="redirect-row">
+            <code id="redirectUriText">—</code>
+            <button class="btn small" id="copyRedirectBtn">Copy</button>
+          </div>
+          <p class="settings-hint" style="margin-top:0.4rem;">This must match a "Single-page application" redirect URI on your Entra app registration exactly — trailing slash included.</p>
+        </div>
+
+        <div class="settings-sub">
+          <button class="btn danger small" id="signOutClearBtn">Sign out and clear this device</button>
+          <p class="settings-hint" style="margin-top:0.4rem;">Deletes every souvenir, person and chapter stored on this device only. Your OneDrive copy is untouched.</p>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h2>Export &amp; import</h2>
+        <p class="settings-hint">A manual backup file of everything, independent of OneDrive sync — handy for moving data by hand, or keeping an extra copy.</p>
+        <div class="dialog-actions" style="justify-content:flex-start; margin-top:0;">
+          <button class="btn" id="exportBtn">Export database</button>
+          <button class="btn" id="importBtn">Import database</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">Your memories live on this device, and sync to your own OneDrive when you're signed in. Nothing is ever sent anywhere else.</footer>
+
+<!-- Add / edit souvenir -->
+<dialog id="editDialog">
+  <form class="dialog-body" id="editForm" method="dialog">
+    <h2 id="editTitle">Add a souvenir</h2>
+    <div class="field">
+      <label for="fTitle">Title</label>
+      <input type="text" id="fTitle" required maxlength="200" placeholder="e.g. First day at the new school">
+    </div>
+    <div class="field">
+      <label for="fDate">Date</label>
+      <input type="date" id="fDate" required>
+      <div class="err" id="fDateErr" hidden></div>
+    </div>
+    <div class="field checkbox">
+      <input type="checkbox" id="fExact" checked>
+      <label for="fExact">This date is exact (untick if it's an estimate)</label>
+    </div>
+    <div class="field tag-field">
+      <label for="peopleSearch">People in this memory</label>
+      <div class="tag-input" id="tagInput">
+        <input type="text" id="peopleSearch" placeholder="Type the first letters of a name…" autocomplete="off">
+      </div>
+      <div class="combo-list" id="comboList" hidden></div>
+    </div>
+    <div class="field">
+      <label for="fContent">Content</label>
+      <textarea id="fContent" placeholder="What happened? The place, the people, the feeling…"></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="cancelEdit">Cancel</button>
+      <button type="submit" class="btn primary">Save souvenir</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Full souvenir view -->
+<dialog id="viewDialog">
+  <div class="dialog-body">
+    <h2 id="vTitle"></h2>
+    <div class="date" id="vDate"></div>
+    <div class="content" id="vContent"></div>
+    <div class="meta" id="vMeta"></div>
+    <div class="dialog-actions">
+      <button class="btn danger" id="deleteBtn">Delete</button>
+      <button class="btn" id="editBtn">Edit</button>
+      <button class="btn primary" id="closeView">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- People manager -->
+<dialog id="peopleDialog">
+  <div class="dialog-body">
+    <h2>People</h2>
+    <p style="font-size:0.85rem; color:var(--ink-soft); margin-top:-0.6rem;">The people who matter in your memories. You can attach them to souvenirs and filter by them.</p>
+    <ul class="manage-list" id="peopleList"></ul>
+    <div class="add-row">
+      <input type="text" id="newPersonName" placeholder="Add a person, e.g. Grandma Rosa" maxlength="80">
+      <button class="btn primary" id="addPersonBtn">Add</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn primary" id="closePeople">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Chapter manager -->
+<dialog id="chaptersDialog">
+  <div class="dialog-body">
+    <h2>Chapters of my life</h2>
+    <p style="font-size:0.85rem; color:var(--ink-soft); margin-top:-0.6rem;">Colored eras on your timeline — "School years", "Living in Munich"… Chapters may overlap.</p>
+    <ul class="manage-list" id="chaptersList"></ul>
+    <form id="chapterForm">
+      <div class="field">
+        <label for="cName" id="chapterFormTitle">New chapter name</label>
+        <input type="text" id="cName" maxlength="100" placeholder="e.g. University years" required>
+      </div>
+      <div class="field">
+        <div class="row">
+          <div>
+            <label for="cStart">From</label>
+            <input type="date" id="cStart" required>
+          </div>
+          <div>
+            <label for="cEnd">To</label>
+            <input type="date" id="cEnd" required>
+          </div>
+        </div>
+        <div class="err" id="cDateErr" hidden></div>
+      </div>
+      <div class="field">
+        <label>Color</label>
+        <div class="swatch-picker" id="swatchPicker"></div>
+      </div>
+      <div class="dialog-actions" style="justify-content: flex-start; margin-top: 0.4rem;">
+        <button type="submit" class="btn primary" id="saveChapterBtn">Add chapter</button>
+        <button type="button" class="btn" id="cancelChapterEdit" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <div class="dialog-actions">
+      <button class="btn primary" id="closeChapters">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Import choice -->
+<dialog id="importDialog">
+  <div class="dialog-body">
+    <h2>Import souvenirs</h2>
+    <p id="importSummary" style="font-size:0.9rem;"></p>
+    <div class="dialog-actions">
+      <button class="btn" id="importCancel">Cancel</button>
+      <button class="btn" id="importReplace">Replace everything</button>
+      <button class="btn primary" id="importMerge">Merge with mine</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Sync conflict -->
+<dialog id="conflictDialog">
+  <div class="dialog-body">
+    <h2>Which version do you want to keep?</h2>
+    <p style="font-size:0.9rem; margin:0;">This device and your OneDrive copy both changed since they last matched up. Nothing is overwritten until you choose.</p>
+    <div class="conflict-row">
+      <div class="conflict-option">
+        <strong>This device</strong>
+        <div class="sub" id="conflictLocalCount"></div>
+      </div>
+      <div class="conflict-option">
+        <strong>OneDrive</strong>
+        <div class="sub" id="conflictRemoteCount"></div>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" id="conflictKeepRemote">Keep OneDrive's version</button>
+      <button class="btn primary" id="conflictKeepLocal">Keep this device's version</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="./config.js"></script>
+<script src="./msal-browser.min.js"></script>
+<script>
+/* My Memories — personal memory timeline, syncing to the user's own OneDrive. */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "my-memories.db.v1";
+  var DAY = 86400000;
+
+  var CHAPTER_COLORS = [
+    { hex: "#C99327", name: "Marigold" },
+    { hex: "#B8860B", name: "Old gold" },
+    { hex: "#C57B4E", name: "Clay" },
+    { hex: "#A9714B", name: "Chestnut" },
+    { hex: "#C0687B", name: "Rose" },
+    { hex: "#96566E", name: "Mulberry" },
+    { hex: "#7C6AA6", name: "Violet" },
+    { hex: "#5D5A88", name: "Twilight" },
+    { hex: "#5B7F93", name: "Dusty blue" },
+    { hex: "#42708C", name: "Lake" },
+    { hex: "#4E8F86", name: "Teal" },
+    { hex: "#3E7A5E", name: "Pine" },
+    { hex: "#8A9A5B", name: "Olive" },
+    { hex: "#6E8B3D", name: "Moss" },
+    { hex: "#A34A3C", name: "Rust" },
+    { hex: "#8C6D46", name: "Bark" }
+  ];
+
+  /* muted bead colors for the souvenir dots */
+  var BEAD_COLORS = ["#C99327", "#C57B4E", "#C0687B", "#96566E", "#7C6AA6",
+                     "#5B7F93", "#42708C", "#4E8F86", "#8A9A5B", "#A34A3C", "#8C6D46", "#5D5A88"];
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = Math.round(((n >> 16) & 255) * f), g = Math.round(((n >> 8) & 255) * f), b = Math.round((n & 255) * f);
+    function c(v) { return ("0" + Math.max(0, Math.min(255, v)).toString(16)).slice(-2); }
+    return "#" + c(r) + c(g) + c(b);
+  }
+  function beadColor(s) {
+    var str = s.id || s.title;
+    var hash = 0;
+    for (var i = 0; i < str.length; i++) hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
+    return BEAD_COLORS[Math.abs(hash) % BEAD_COLORS.length];
+  }
+
+  /* real-calendar date validation (catches dates like 31 February) */
+  function isValidIsoDate(str) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(str || "")) return false;
+    var p = str.split("-").map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+  }
+  function dateFieldError(inputEl, errEl) {
+    var v = inputEl.value;
+    if (inputEl.validity && inputEl.validity.badInput) {
+      return "That date doesn't exist — please check the day and the month (e.g. there is no 31 February).";
+    }
+    if (v && !isValidIsoDate(v)) {
+      return "That date doesn't exist — please check the day and the month.";
+    }
+    return "";
+  }
+  function showFieldError(errEl, msg) {
+    errEl.textContent = msg;
+    errEl.hidden = !msg;
+  }
+
+  /* ---------- storage ---------- */
+  var memoryStore = null;
+  function canStore() {
+    try {
+      localStorage.setItem("__my_memories_test__", "1");
+      localStorage.removeItem("__my_memories_test__");
+      return true;
+    } catch (e) { return false; }
+  }
+  var persistent = canStore();
+
+  function normalizeSouvenir(s) {
+    return {
+      id: typeof s.id === "string" ? s.id : uid(),
+      title: String(s.title || ""),
+      date: s.date,
+      exact: !!s.exact,
+      content: typeof s.content === "string" ? s.content : "",
+      people: Array.isArray(s.people) ? s.people.filter(function (p) { return typeof p === "string"; }) : []
+    };
+  }
+
+  function loadDb() {
+    var empty = { souvenirs: [], people: [], chapters: [] };
+    if (!persistent) return memoryStore || empty;
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return empty;
+      var d = JSON.parse(raw);
+      return {
+        souvenirs: (Array.isArray(d.souvenirs) ? d.souvenirs : []).map(normalizeSouvenir),
+        people: Array.isArray(d.people) ? d.people : [],
+        chapters: Array.isArray(d.chapters) ? d.chapters : []
+      };
+    } catch (e) { return empty; }
+  }
+
+  var db = loadDb();
+
+  function saveDb() {
+    if (!persistent) { memoryStore = db; schedulePush(); return; }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        version: 2,
+        souvenirs: db.souvenirs,
+        people: db.people,
+        chapters: db.chapters
+      }));
+    } catch (e) {
+      toast("Could not save — storage is full or blocked.");
+    }
+    schedulePush();
+  }
+
+  /* ---------- helpers ---------- */
+  function uid(prefix) {
+    return (prefix || "s") + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+  }
+  function byDate(a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; }
+  function dateToMs(iso) { return new Date(iso + "T12:00:00").getTime(); }
+  function fmtDate(s) {
+    var d = new Date(s.date + "T12:00:00");
+    var txt = d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    return s.exact ? txt : "around " + txt;
+  }
+  function esc(str) {
+    var div = document.createElement("div");
+    div.textContent = str == null ? "" : String(str);
+    return div.innerHTML;
+  }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("visible");
+    clearTimeout(toast._h);
+    toast._h = setTimeout(function () { t.classList.remove("visible"); }, 3000);
+  }
+  function $(id) { return document.getElementById(id); }
+  function personById(id) { return db.people.find(function (p) { return p.id === id; }); }
+  function peopleNames(s) {
+    return (s.people || []).map(personById).filter(Boolean).map(function (p) { return p.name; });
+  }
+  function fmtChapterRange(c) {
+    var opts = { year: "numeric", month: "short", day: "numeric" };
+    return new Date(c.start + "T12:00:00").toLocaleDateString(undefined, opts) +
+      " – " + new Date(c.end + "T12:00:00").toLocaleDateString(undefined, opts);
+  }
+  function chaptersAt(dateIso) {
+    var t = dateToMs(dateIso);
+    return db.chapters.filter(function (c) {
+      return t >= dateToMs(c.start) && t <= dateToMs(c.end);
+    });
+  }
+  function peopleChipsHtml(s) {
+    var names = peopleNames(s);
+    if (!names.length) return "";
+    return names.map(function (n) {
+      return '<span class="chip">👤 ' + esc(n) + "</span>";
+    }).join("");
+  }
+  function chapterChipsHtml(dateIso) {
+    return chaptersAt(dateIso).map(function (c) {
+      return '<span class="chip chapter-chip" style="background:' + c.color + '">' + esc(c.name) + "</span>";
+    }).join("");
+  }
+
+  /* ---------- tabs ---------- */
+  var views = ["timeline", "story", "list", "random", "settings"];
+  document.querySelectorAll("nav.tabs button").forEach(function (btn) {
+    btn.addEventListener("click", function () { showView(btn.dataset.view); });
+  });
+  function showView(name) {
+    views.forEach(function (v) { $("view-" + v).classList.toggle("active", v === name); });
+    document.querySelectorAll("nav.tabs button").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.view === name);
+    });
+    if (name === "timeline") drawTimeline();
+    if (name === "story") renderStory();
+    if (name === "list") renderList();
+    if (name === "settings") renderSyncStatus();
+  }
+
+  /* ---------- add / edit souvenir ---------- */
+  var editingId = null;
+  var editDialog = $("editDialog");
+  $("addBtn").addEventListener("click", function () { openEditor(null); });
+  $("cancelEdit").addEventListener("click", function () { editDialog.close(); });
+
+  /* searchable multi-select for people */
+  var selectedPeople = [];
+  var comboActive = -1;
+  var tagInput = $("tagInput");
+  var peopleSearch = $("peopleSearch");
+  var comboList = $("comboList");
+
+  function renderTags() {
+    tagInput.querySelectorAll(".tag").forEach(function (t) { t.remove(); });
+    selectedPeople.slice().reverse().forEach(function (pid) {
+      var person = personById(pid);
+      if (!person) return;
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.appendChild(document.createTextNode(person.name));
+      var x = document.createElement("button");
+      x.type = "button"; x.textContent = "✕";
+      x.setAttribute("aria-label", "Remove " + person.name);
+      x.addEventListener("click", function (e) {
+        e.stopPropagation();
+        selectedPeople = selectedPeople.filter(function (id) { return id !== pid; });
+        renderTags();
+        peopleSearch.focus();
+      });
+      tag.appendChild(x);
+      tagInput.insertBefore(tag, tagInput.firstChild);
+    });
+  }
+
+  function comboMatches() {
+    var q = peopleSearch.value.trim().toLowerCase();
+    return db.people.filter(function (p) {
+      if (selectedPeople.indexOf(p.id) >= 0) return false;
+      if (!q) return true;
+      return p.name.toLowerCase().indexOf(q) === 0 ||
+        p.name.toLowerCase().split(/\s+/).some(function (w) { return w.indexOf(q) === 0; }) ||
+        p.name.toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function openCombo() {
+    var q = peopleSearch.value.trim();
+    var matches = comboMatches();
+    comboList.innerHTML = "";
+    comboActive = -1;
+    var exact = db.people.some(function (p) { return p.name.toLowerCase() === q.toLowerCase(); });
+
+    matches.forEach(function (p) {
+      var opt = document.createElement("div");
+      opt.className = "opt";
+      opt.textContent = p.name;
+      opt.addEventListener("mousedown", function (e) { e.preventDefault(); pickPerson(p.id); });
+      comboList.appendChild(opt);
+    });
+    if (q && !exact) {
+      var addOpt = document.createElement("div");
+      addOpt.className = "opt new-person";
+      addOpt.textContent = '+ Add "' + q + '" as a new person';
+      addOpt.addEventListener("mousedown", function (e) {
+        e.preventDefault();
+        var np = { id: uid("p"), name: q };
+        db.people.push(np);
+        db.people.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        saveDb();
+        pickPerson(np.id);
+      });
+      comboList.appendChild(addOpt);
+    }
+    if (!comboList.children.length) {
+      var none = document.createElement("div");
+      none.className = "none";
+      none.textContent = db.people.length
+        ? "Everyone matching is already added."
+        : "No people yet — type a name and add them.";
+      comboList.appendChild(none);
+    }
+    comboList.hidden = false;
+  }
+  function closeCombo() { comboList.hidden = true; comboActive = -1; }
+
+  function pickPerson(pid) {
+    if (selectedPeople.indexOf(pid) < 0) selectedPeople.push(pid);
+    peopleSearch.value = "";
+    renderTags();
+    openCombo();
+    peopleSearch.focus();
+  }
+
+  tagInput.addEventListener("click", function () { peopleSearch.focus(); });
+  peopleSearch.addEventListener("focus", openCombo);
+  peopleSearch.addEventListener("input", openCombo);
+  peopleSearch.addEventListener("blur", function () { setTimeout(closeCombo, 120); });
+  peopleSearch.addEventListener("keydown", function (e) {
+    var opts = comboList.querySelectorAll(".opt");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (comboList.hidden) { openCombo(); return; }
+      comboActive = e.key === "ArrowDown"
+        ? Math.min(comboActive + 1, opts.length - 1)
+        : Math.max(comboActive - 1, 0);
+      opts.forEach(function (o, i) { o.classList.toggle("active", i === comboActive); });
+      if (opts[comboActive]) opts[comboActive].scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (!comboList.hidden && opts.length) {
+        var target = opts[comboActive >= 0 ? comboActive : 0];
+        target.dispatchEvent(new MouseEvent("mousedown"));
+      }
+    } else if (e.key === "Escape") {
+      if (!comboList.hidden) { e.preventDefault(); e.stopPropagation(); }
+      closeCombo();
+    } else if (e.key === "Backspace" && !peopleSearch.value && selectedPeople.length) {
+      selectedPeople.pop();
+      renderTags();
+      openCombo();
+    }
+  });
+
+  function buildPeoplePicker(selected) {
+    selectedPeople = selected.slice();
+    peopleSearch.value = "";
+    closeCombo();
+    renderTags();
+  }
+
+  function openEditor(id) {
+    editingId = id;
+    var s = id ? db.souvenirs.find(function (x) { return x.id === id; }) : null;
+    $("editTitle").textContent = s ? "Edit souvenir" : "Add a souvenir";
+    $("fTitle").value = s ? s.title : "";
+    $("fDate").value = s ? s.date : "";
+    $("fExact").checked = s ? !!s.exact : true;
+    $("fContent").value = s ? s.content : "";
+    buildPeoplePicker(s ? (s.people || []) : []);
+    showFieldError($("fDateErr"), "");
+    editDialog.showModal();
+    $("fTitle").focus();
+  }
+
+  $("fDate").addEventListener("input", function () {
+    showFieldError($("fDateErr"), dateFieldError($("fDate"), $("fDateErr")));
+  });
+
+  $("editForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var title = $("fTitle").value.trim();
+    var date = $("fDate").value;
+    var dateErr = dateFieldError($("fDate"), $("fDateErr"));
+    if (!date && $("fDate").validity && $("fDate").validity.badInput) {
+      dateErr = "That date doesn't exist — please check the day and the month (e.g. there is no 31 February).";
+    }
+    if (dateErr) { showFieldError($("fDateErr"), dateErr); return; }
+    if (!title || !date) return;
+    if (!isValidIsoDate(date)) {
+      showFieldError($("fDateErr"), "That date doesn't exist — please check the day and the month.");
+      return;
+    }
+    var people = selectedPeople.slice();
+    var record = {
+      id: editingId || uid("s"),
+      title: title, date: date,
+      exact: $("fExact").checked,
+      content: $("fContent").value.trim(),
+      people: people
+    };
+    var wasEdit = !!editingId;
+    if (wasEdit) {
+      var i = db.souvenirs.findIndex(function (x) { return x.id === editingId; });
+      if (i >= 0) db.souvenirs[i] = record; else db.souvenirs.push(record);
+    } else {
+      db.souvenirs.push(record);
+    }
+    db.souvenirs.sort(byDate);
+    saveDb();
+    editDialog.close();
+    editingId = null;
+    refreshAll();
+    toast(wasEdit ? "Souvenir updated." : "Souvenir added to your timeline.");
+  });
+
+  /* ---------- full view ---------- */
+  var viewDialog = $("viewDialog");
+  var viewedId = null;
+  function openViewer(id) {
+    var s = db.souvenirs.find(function (x) { return x.id === id; });
+    if (!s) return;
+    viewedId = id;
+    $("vTitle").innerHTML = esc(s.title) +
+      (s.exact ? '<span class="badge exact">exact date</span>' : '<span class="badge estimated">estimated</span>');
+    $("vDate").textContent = fmtDate(s);
+    $("vContent").textContent = s.content || "(no content)";
+    $("vMeta").innerHTML = peopleChipsHtml(s) + chapterChipsHtml(s.date);
+    viewDialog.showModal();
+  }
+  $("closeView").addEventListener("click", function () { viewDialog.close(); });
+  $("editBtn").addEventListener("click", function () { viewDialog.close(); openEditor(viewedId); });
+  $("deleteBtn").addEventListener("click", function () {
+    var s = db.souvenirs.find(function (x) { return x.id === viewedId; });
+    if (!s) return;
+    if (!confirm('Delete the souvenir "' + s.title + '"? This cannot be undone.')) return;
+    db.souvenirs = db.souvenirs.filter(function (x) { return x.id !== viewedId; });
+    saveDb();
+    viewDialog.close();
+    refreshAll();
+    toast("Souvenir deleted.");
+  });
+
+  /* ---------- people manager ---------- */
+  var peopleDialog = $("peopleDialog");
+  $("peopleBtn").addEventListener("click", function () { renderPeopleList(); peopleDialog.showModal(); });
+  $("closePeople").addEventListener("click", function () { peopleDialog.close(); refreshAll(); });
+  $("addPersonBtn").addEventListener("click", addPerson);
+  $("newPersonName").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { e.preventDefault(); addPerson(); }
+  });
+  function addPerson() {
+    var name = $("newPersonName").value.trim();
+    if (!name) return;
+    var exists = db.people.some(function (p) { return p.name.toLowerCase() === name.toLowerCase(); });
+    if (exists) { toast("You already have someone with that name."); return; }
+    db.people.push({ id: uid("p"), name: name });
+    db.people.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    saveDb();
+    $("newPersonName").value = "";
+    renderPeopleList();
+  }
+  function renderPeopleList() {
+    var ul = $("peopleList");
+    ul.innerHTML = "";
+    if (!db.people.length) {
+      ul.innerHTML = '<li style="border:none; color:var(--ink-soft); font-style:italic;">No people yet — add the first below.</li>';
+      return;
+    }
+    db.people.forEach(function (p) {
+      var count = db.souvenirs.filter(function (s) { return (s.people || []).indexOf(p.id) >= 0; }).length;
+      var li = document.createElement("li");
+      var grow = document.createElement("span");
+      grow.className = "grow";
+      grow.innerHTML = esc(p.name) + ' <span class="sub">· in ' + count + " souvenir" + (count === 1 ? "" : "s") + "</span>";
+      var rename = document.createElement("button");
+      rename.className = "btn small"; rename.textContent = "Rename";
+      rename.addEventListener("click", function () {
+        var n = prompt("New name for " + p.name + ":", p.name);
+        if (n && n.trim()) { p.name = n.trim(); saveDb(); renderPeopleList(); }
+      });
+      var del = document.createElement("button");
+      del.className = "btn small danger"; del.textContent = "Delete";
+      del.addEventListener("click", function () {
+        var msg = count
+          ? 'Delete "' + p.name + '"? They will be removed from ' + count + " souvenir" + (count === 1 ? "" : "s") + " (the souvenirs themselves are kept)."
+          : 'Delete "' + p.name + '"?';
+        if (!confirm(msg)) return;
+        db.people = db.people.filter(function (x) { return x.id !== p.id; });
+        db.souvenirs.forEach(function (s) {
+          s.people = (s.people || []).filter(function (pid) { return pid !== p.id; });
+        });
+        saveDb();
+        renderPeopleList();
+      });
+      li.appendChild(grow); li.appendChild(rename); li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- chapter manager ---------- */
+  var chaptersDialog = $("chaptersDialog");
+  var editingChapterId = null;
+  var selectedColor = CHAPTER_COLORS[0].hex;
+
+  $("chaptersBtn").addEventListener("click", function () {
+    resetChapterForm();
+    renderChaptersList();
+    chaptersDialog.showModal();
+  });
+  $("closeChapters").addEventListener("click", function () { chaptersDialog.close(); refreshAll(); });
+  $("cancelChapterEdit").addEventListener("click", resetChapterForm);
+
+  function buildSwatches() {
+    var box = $("swatchPicker");
+    box.innerHTML = "";
+    CHAPTER_COLORS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.style.background = c.hex;
+      b.title = c.name;
+      b.setAttribute("aria-label", c.name);
+      b.className = c.hex === selectedColor ? "selected" : "";
+      b.addEventListener("click", function () {
+        selectedColor = c.hex;
+        buildSwatches();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function resetChapterForm() {
+    editingChapterId = null;
+    $("chapterFormTitle").textContent = "New chapter name";
+    $("saveChapterBtn").textContent = "Add chapter";
+    $("cancelChapterEdit").hidden = true;
+    $("cName").value = ""; $("cStart").value = ""; $("cEnd").value = "";
+    showFieldError($("cDateErr"), "");
+    selectedColor = CHAPTER_COLORS[0].hex;
+    buildSwatches();
+  }
+
+  ["cStart", "cEnd"].forEach(function (id) {
+    $(id).addEventListener("input", function () {
+      var msg = dateFieldError($("cStart")) || dateFieldError($("cEnd"));
+      showFieldError($("cDateErr"), msg);
+    });
+  });
+
+  $("chapterForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = $("cName").value.trim();
+    var start = $("cStart").value, end = $("cEnd").value;
+    var msg = dateFieldError($("cStart")) || dateFieldError($("cEnd"));
+    if (!msg && start && !isValidIsoDate(start)) msg = "The \"From\" date doesn't exist — please check it.";
+    if (!msg && end && !isValidIsoDate(end)) msg = "The \"To\" date doesn't exist — please check it.";
+    if (msg) { showFieldError($("cDateErr"), msg); return; }
+    showFieldError($("cDateErr"), "");
+    if (!name || !start || !end) return;
+    if (start > end) { showFieldError($("cDateErr"), '"From" must be before "To".'); return; }
+    if (editingChapterId) {
+      var c = db.chapters.find(function (x) { return x.id === editingChapterId; });
+      if (c) { c.name = name; c.start = start; c.end = end; c.color = selectedColor; }
+    } else {
+      db.chapters.push({ id: uid("c"), name: name, start: start, end: end, color: selectedColor });
+    }
+    db.chapters.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    saveDb();
+    resetChapterForm();
+    renderChaptersList();
+  });
+
+  function renderChaptersList() {
+    var ul = $("chaptersList");
+    ul.innerHTML = "";
+    if (!db.chapters.length) {
+      ul.innerHTML = '<li style="border:none; color:var(--ink-soft); font-style:italic;">No chapters yet — create the first below.</li>';
+      return;
+    }
+    db.chapters.forEach(function (c) {
+      var li = document.createElement("li");
+      var sw = document.createElement("span");
+      sw.className = "swatch"; sw.style.background = c.color;
+      var grow = document.createElement("span");
+      grow.className = "grow";
+      var d0 = new Date(c.start + "T12:00:00"), d1 = new Date(c.end + "T12:00:00");
+      var opts = { year: "numeric", month: "short" };
+      grow.innerHTML = esc(c.name) + ' <span class="sub">· ' +
+        d0.toLocaleDateString(undefined, opts) + " – " + d1.toLocaleDateString(undefined, opts) + "</span>";
+      var edit = document.createElement("button");
+      edit.className = "btn small"; edit.textContent = "Edit";
+      edit.addEventListener("click", function () {
+        editingChapterId = c.id;
+        $("chapterFormTitle").textContent = 'Editing "' + c.name + '"';
+        $("saveChapterBtn").textContent = "Save changes";
+        $("cancelChapterEdit").hidden = false;
+        $("cName").value = c.name; $("cStart").value = c.start; $("cEnd").value = c.end;
+        selectedColor = c.color;
+        buildSwatches();
+        $("cName").focus();
+      });
+      var del = document.createElement("button");
+      del.className = "btn small danger"; del.textContent = "Delete";
+      del.addEventListener("click", function () {
+        if (!confirm('Delete the chapter "' + c.name + '"? Your souvenirs are kept.')) return;
+        db.chapters = db.chapters.filter(function (x) { return x.id !== c.id; });
+        saveDb();
+        if (editingChapterId === c.id) resetChapterForm();
+        renderChaptersList();
+      });
+      li.appendChild(sw); li.appendChild(grow); li.appendChild(edit); li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- export / import ---------- */
+  $("exportBtn").addEventListener("click", function () {
+    var payload = {
+      app: "my-memories", version: 2, exportedAt: new Date().toISOString(),
+      souvenirs: db.souvenirs, people: db.people, chapters: db.chapters
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "my-memories-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    toast("Exported " + db.souvenirs.length + " souvenirs, " + db.people.length + " people, " + db.chapters.length + " chapters.");
+  });
+
+  var pendingImport = null;
+  $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+  $("importFile").addEventListener("change", function () {
+    var file = this.files[0];
+    this.value = "";
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(reader.result);
+        var list = Array.isArray(data) ? data : data.souvenirs;
+        if (!Array.isArray(list)) throw new Error("bad format");
+        var cleanS = list.filter(function (s) {
+          return s && typeof s.title === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.date || "");
+        }).map(normalizeSouvenir);
+        var cleanP = (Array.isArray(data.people) ? data.people : []).filter(function (p) {
+          return p && typeof p.name === "string";
+        }).map(function (p) { return { id: typeof p.id === "string" ? p.id : uid("p"), name: p.name }; });
+        var cleanC = (Array.isArray(data.chapters) ? data.chapters : []).filter(function (c) {
+          return c && typeof c.name === "string" &&
+            /^\d{4}-\d{2}-\d{2}$/.test(c.start || "") && /^\d{4}-\d{2}-\d{2}$/.test(c.end || "");
+        }).map(function (c) {
+          return {
+            id: typeof c.id === "string" ? c.id : uid("c"),
+            name: c.name, start: c.start, end: c.end,
+            color: /^#[0-9A-Fa-f]{6}$/.test(c.color || "") ? c.color : CHAPTER_COLORS[0].hex
+          };
+        });
+        if (!cleanS.length && !cleanP.length && !cleanC.length) {
+          toast("No valid souvenirs found in this file."); return;
+        }
+        pendingImport = { souvenirs: cleanS, people: cleanP, chapters: cleanC };
+        $("importSummary").textContent =
+          "This file contains " + cleanS.length + " souvenirs, " + cleanP.length + " people and " +
+          cleanC.length + " chapters. You currently have " + db.souvenirs.length +
+          " souvenirs. Merge keeps both (same ids are updated); Replace discards everything you have now.";
+        $("importDialog").showModal();
+      } catch (e) {
+        toast("Could not read this file — it doesn't look like a My Memories export.");
+      }
+    };
+    reader.readAsText(file);
+  });
+  $("importCancel").addEventListener("click", function () { $("importDialog").close(); pendingImport = null; });
+  $("importReplace").addEventListener("click", function () { finishImport(true); });
+  $("importMerge").addEventListener("click", function () { finishImport(false); });
+  function mergeById(current, incoming) {
+    var map = {};
+    current.forEach(function (x) { map[x.id] = x; });
+    incoming.forEach(function (x) { map[x.id] = x; });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+  function finishImport(replace) {
+    if (!pendingImport) return;
+    if (replace) {
+      db = pendingImport;
+    } else {
+      db = {
+        souvenirs: mergeById(db.souvenirs, pendingImport.souvenirs),
+        people: mergeById(db.people, pendingImport.people),
+        chapters: mergeById(db.chapters, pendingImport.chapters)
+      };
+    }
+    db.souvenirs.sort(byDate);
+    db.people.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    db.chapters.sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    pendingImport = null;
+    saveDb();
+    $("importDialog").close();
+    refreshAll();
+    fitAll();
+    checkAnniversaries();
+    toast("Import complete — " + db.souvenirs.length + " souvenirs in your timeline.");
+  }
+
+  /* ---------- anniversaries ---------- */
+  function checkAnniversaries() {
+    var banner = $("annivBanner");
+    var today = new Date();
+    var mm = today.getMonth(), dd = today.getDate(), yy = today.getFullYear();
+    var hits = db.souvenirs.filter(function (s) {
+      if (!s.exact) return false;
+      var d = new Date(s.date + "T12:00:00");
+      return d.getMonth() === mm && d.getDate() === dd && d.getFullYear() < yy;
+    });
+    if (!hits.length) { banner.hidden = true; return; }
+    var body = $("annivBody");
+    body.innerHTML = "";
+    hits.forEach(function (s, i) {
+      var years = yy - new Date(s.date + "T12:00:00").getFullYear();
+      var line = document.createElement("div");
+      var a = document.createElement("a");
+      a.textContent = s.title;
+      a.tabIndex = 0;
+      a.addEventListener("click", function () { openViewer(s.id); });
+      a.addEventListener("keydown", function (e) { if (e.key === "Enter") openViewer(s.id); });
+      line.appendChild(a);
+      line.appendChild(document.createTextNode(" — " + years + " year" + (years === 1 ? "" : "s") + " ago today"));
+      body.appendChild(line);
+    });
+    banner.hidden = false;
+  }
+  $("annivClose").addEventListener("click", function () { $("annivBanner").hidden = true; });
+
+  /* ---------- story (vertical) view ---------- */
+  function renderStory() {
+    var body = $("storyBody");
+    body.innerHTML = "";
+    $("storyEmpty").hidden = db.souvenirs.length > 0;
+    document.querySelector(".story-thread").style.display = db.souvenirs.length ? "" : "none";
+    var lastYear = null;
+    db.souvenirs.forEach(function (s) {
+      var year = s.date.slice(0, 4);
+      if (year !== lastYear) {
+        lastYear = year;
+        var h = document.createElement("div");
+        h.className = "story-year";
+        var chs = db.chapters.filter(function (c) {
+          return c.start.slice(0, 4) <= year && c.end.slice(0, 4) >= year;
+        });
+        h.innerHTML = esc(year) + '<span class="year-chapters">' +
+          chs.map(function (c) {
+            return '<span class="chip chapter-chip" style="background:' + c.color + '">' + esc(c.name) + "</span>";
+          }).join("") + "</span>";
+        body.appendChild(h);
+      }
+      var item = document.createElement("div");
+      item.className = "story-item" + (s.exact ? "" : " estimated");
+      var col = beadColor(s);
+      item.style.setProperty("--bead", col);
+      item.style.setProperty("--bead-dark", shade(col, 0.65));
+      var card = document.createElement("div");
+      card.className = "story-card";
+      var chs = chaptersAt(s.date);
+      if (chs.length) card.style.borderLeftColor = chs[0].color;
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.innerHTML = "<h3>" + esc(s.title) + "</h3>" +
+        '<div class="date">' + esc(fmtDate(s)) + "</div>" +
+        '<div class="content">' + esc(s.content || "") + "</div>" +
+        '<div class="meta">' + peopleChipsHtml(s) + chapterChipsHtml(s.date) + "</div>";
+      card.addEventListener("click", function () { openViewer(s.id); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(s.id); }
+      });
+      item.appendChild(card);
+      body.appendChild(item);
+    });
+  }
+
+  /* ---------- list view ---------- */
+  $("searchBox").addEventListener("input", renderList);
+  $("personFilter").addEventListener("change", renderList);
+  $("chapterFilter").addEventListener("change", renderList);
+
+  function refreshFilters() {
+    var pf = $("personFilter"), cf = $("chapterFilter");
+    var pv = pf.value, cv = cf.value;
+    pf.innerHTML = '<option value="">Everyone</option>';
+    db.people.forEach(function (p) {
+      var o = document.createElement("option");
+      o.value = p.id; o.textContent = p.name;
+      pf.appendChild(o);
+    });
+    pf.value = pv;
+    cf.innerHTML = '<option value="">All chapters</option>';
+    db.chapters.forEach(function (c) {
+      var o = document.createElement("option");
+      o.value = c.id; o.textContent = c.name;
+      cf.appendChild(o);
+    });
+    cf.value = cv;
+  }
+
+  function renderList() {
+    refreshFilters();
+    var q = $("searchBox").value.trim().toLowerCase();
+    var personId = $("personFilter").value;
+    var chapterId = $("chapterFilter").value;
+    var chapter = chapterId ? db.chapters.find(function (c) { return c.id === chapterId; }) : null;
+    var grid = $("listGrid");
+    grid.innerHTML = "";
+    var shown = db.souvenirs.filter(function (s) {
+      if (q && s.title.toLowerCase().indexOf(q) < 0 && (s.content || "").toLowerCase().indexOf(q) < 0) return false;
+      if (personId && (s.people || []).indexOf(personId) < 0) return false;
+      if (chapter && (s.date < chapter.start || s.date > chapter.end)) return false;
+      return true;
+    });
+    $("listEmpty").hidden = db.souvenirs.length > 0;
+    $("countLabel").textContent = db.souvenirs.length
+      ? shown.length + " of " + db.souvenirs.length + " souvenirs" : "";
+    shown.forEach(function (s) {
+      var card = document.createElement("div");
+      card.className = "souvenir-card" + (s.exact ? "" : " estimated");
+      card.style.borderTopColor = beadColor(s);
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.innerHTML = "<h3>" + esc(s.title) + "</h3>" +
+        '<div class="date">' + esc(fmtDate(s)) + "</div>" +
+        "<p>" + esc(s.content || "") + "</p>" +
+        "<div>" + peopleChipsHtml(s) + chapterChipsHtml(s.date) + "</div>";
+      card.addEventListener("click", function () { openViewer(s.id); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(s.id); }
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------- random view ---------- */
+  var lastRandomId = null;
+  $("randomBtn").addEventListener("click", drawRandom);
+  function drawRandom() {
+    var holder = $("randomHolder");
+    if (!db.souvenirs.length) {
+      holder.innerHTML = '<div class="empty-state">Add a few souvenirs first, then come back to be surprised.</div>';
+      return;
+    }
+    var pool = db.souvenirs.length > 1
+      ? db.souvenirs.filter(function (s) { return s.id !== lastRandomId; })
+      : db.souvenirs;
+    var s = pool[Math.floor(Math.random() * pool.length)];
+    lastRandomId = s.id;
+    holder.innerHTML = "";
+    var card = document.createElement("div");
+    card.className = "random-card";
+    var chs = chaptersAt(s.date);
+    card.style.borderTopColor = chs.length ? chs[0].color : beadColor(s);
+    card.innerHTML = "<h2>" + esc(s.title) + "</h2>" +
+      '<div class="date">' + esc(fmtDate(s)) + "</div>" +
+      '<div class="content">' + esc(s.content || "(no content)") + "</div>" +
+      '<div class="meta">' + peopleChipsHtml(s) + chapterChipsHtml(s.date) + "</div>";
+    holder.appendChild(card);
+    $("randomBtn").textContent = "Next random souvenir";
+  }
+
+  /* ---------- timeline ---------- */
+  var svg = $("timelineSvg");
+  var tooltip = $("tooltip");
+  var viewStart = null, viewEnd = null;
+  var NS = "http://www.w3.org/2000/svg";
+
+  function dataExtent() {
+    var mins = [], maxs = [];
+    if (db.souvenirs.length) {
+      mins.push(dateToMs(db.souvenirs[0].date));
+      maxs.push(dateToMs(db.souvenirs[db.souvenirs.length - 1].date));
+    }
+    db.chapters.forEach(function (c) {
+      mins.push(dateToMs(c.start)); maxs.push(dateToMs(c.end));
+    });
+    if (!mins.length) {
+      var now = Date.now();
+      return [now - 365 * DAY * 10, now];
+    }
+    var min = Math.min.apply(null, mins), max = Math.max.apply(null, maxs);
+    if (min === max) { min -= 180 * DAY; max += 180 * DAY; }
+    var pad = (max - min) * 0.06;
+    return [min - pad, max + pad];
+  }
+  function fitAll() {
+    var ext = dataExtent();
+    viewStart = ext[0]; viewEnd = ext[1];
+    drawTimeline();
+  }
+
+  function el(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function chooseTicks(start, end, width) {
+    var span = end - start;
+    var target = Math.max(3, Math.floor(width / 110));
+    var ticks = [];
+    var d0 = new Date(start), d1 = new Date(end);
+    var years = d1.getFullYear() - d0.getFullYear() + 1;
+    if (span > 400 * DAY) {
+      var step = Math.max(1, Math.ceil(years / target));
+      var nice = [1, 2, 5, 10, 20, 25, 50, 100];
+      for (var n = 0; n < nice.length; n++) { if (nice[n] >= step) { step = nice[n]; break; } }
+      var y = Math.ceil(d0.getFullYear() / step) * step;
+      for (; y <= d1.getFullYear(); y += step) {
+        ticks.push({ t: new Date(y, 0, 1).getTime(), label: String(y) });
+      }
+    } else if (span > 40 * DAY) {
+      var m = new Date(d0.getFullYear(), d0.getMonth(), 1);
+      var mStep = Math.max(1, Math.round(span / (30 * DAY) / target));
+      if (mStep > 1 && mStep < 3) mStep = 2; else if (mStep >= 3 && mStep < 6) mStep = 3; else if (mStep >= 6) mStep = 6;
+      while (m.getTime() <= end) {
+        if (m.getTime() >= start) {
+          ticks.push({ t: m.getTime(), label: m.toLocaleDateString(undefined, { month: "short", year: "numeric" }) });
+        }
+        m = new Date(m.getFullYear(), m.getMonth() + mStep, 1);
+      }
+    } else {
+      var dayStep = Math.max(1, Math.round(span / DAY / target));
+      var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate());
+      while (d.getTime() <= end) {
+        if (d.getTime() >= start) {
+          ticks.push({ t: d.getTime(), label: d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) });
+        }
+        d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + dayStep);
+      }
+    }
+    return ticks;
+  }
+
+  /* assign overlapping chapters to rows */
+  function chapterRows() {
+    var rows = [];
+    var sorted = db.chapters.slice().sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+    sorted.forEach(function (c) {
+      var placedRow = -1;
+      for (var r = 0; r < rows.length; r++) {
+        var clash = rows[r].some(function (o) {
+          return !(c.start > o.end || c.end < o.start);
+        });
+        if (!clash) { placedRow = r; break; }
+      }
+      if (placedRow < 0) { rows.push([]); placedRow = rows.length - 1; }
+      rows[placedRow].push(c);
+      c._row = placedRow;
+    });
+    return rows.length;
+  }
+
+  function drawTimeline() {
+    if (!$("view-timeline").classList.contains("active")) return;
+    var rect = svg.getBoundingClientRect();
+    var W = Math.max(rect.width, 320), H = rect.height || 380;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.innerHTML = "";
+
+    $("timelineEmpty").hidden = db.souvenirs.length > 0 || db.chapters.length > 0;
+    if (viewStart === null) { var ext = dataExtent(); viewStart = ext[0]; viewEnd = ext[1]; }
+
+    var padX = 20;
+    function xOf(t) { return padX + (t - viewStart) / (viewEnd - viewStart) * (W - 2 * padX); }
+    function clampX(x) { return Math.max(0, Math.min(W, x)); }
+
+    svg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#FBF9F2" }));
+
+    /* chapter bands */
+    var nRows = chapterRows();
+    var bandTop = 8, bandH = 15, bandGap = 4;
+    var bandsBottom = bandTop + (nRows ? nRows * (bandH + bandGap) : 0);
+    var axisY = Math.max(H / 2, bandsBottom + 90);
+    if (axisY > H - 90) axisY = H / 2;
+
+    db.chapters.forEach(function (c) {
+      var x0 = xOf(dateToMs(c.start)), x1 = xOf(dateToMs(c.end));
+      if (x1 < 0 || x0 > W) return;
+      var cx0 = clampX(x0), cx1 = clampX(x1);
+      /* full-height tint (never intercepts the mouse) */
+      svg.appendChild(el("rect", {
+        x: cx0, y: 0, width: Math.max(1, cx1 - cx0), height: H,
+        fill: c.color, opacity: 0.07, "pointer-events": "none"
+      }));
+      /* labeled band */
+      var y = bandTop + c._row * (bandH + bandGap);
+      var band = el("rect", {
+        x: cx0, y: y, width: Math.max(2, cx1 - cx0), height: bandH,
+        rx: 4, fill: c.color, opacity: 0.85, cursor: "help"
+      });
+      band.addEventListener("mouseenter", function (e) { showChapterTip(c, e); });
+      band.addEventListener("mousemove", moveTip);
+      band.addEventListener("mouseleave", hideTip);
+      svg.appendChild(band);
+      if (cx1 - cx0 > 42) {
+        var t = el("text", {
+          x: cx0 + 7, y: y + bandH - 4,
+          fill: "#FFFFFF", "font-size": "10.5", "font-family": "system-ui, sans-serif",
+          "pointer-events": "none"
+        });
+        var maxc = Math.floor((cx1 - cx0 - 12) / 6);
+        t.textContent = c.name.length > maxc ? c.name.slice(0, Math.max(1, maxc - 1)) + "…" : c.name;
+        svg.appendChild(t);
+      }
+    });
+
+    /* ticks */
+    var ticks = chooseTicks(viewStart, viewEnd, W);
+    ticks.forEach(function (tk) {
+      var x = xOf(tk.t);
+      if (x < padX - 1 || x > W - padX + 1) return;
+      svg.appendChild(el("line", { x1: x, y1: bandsBottom + 6, x2: x, y2: H - 30, stroke: "rgba(46,58,51,0.09)", "stroke-width": 1 }));
+      var label = el("text", { x: x, y: H - 12, "text-anchor": "middle", fill: "#63705F", "font-size": "11", "font-family": "system-ui, sans-serif" });
+      label.textContent = tk.label;
+      svg.appendChild(label);
+    });
+
+    /* the thread */
+    svg.appendChild(el("line", { x1: 0, y1: axisY, x2: W, y2: axisY, stroke: "#9AA694", "stroke-width": 2 }));
+
+    if (!db.souvenirs.length) return;
+
+    var visible = db.souvenirs.filter(function (s) {
+      var t = dateToMs(s.date);
+      return t >= viewStart && t <= viewEnd;
+    });
+
+    var laneOffsets = [-34, 34, -68, 68, -102, 102];
+    var placed = [];
+    var MIN_GAP = 92;
+
+    visible.forEach(function (s) {
+      var t = dateToMs(s.date);
+      var x = xOf(t);
+      var lane = 0;
+      for (var li = 0; li < laneOffsets.length; li++) {
+        var clash = placed.some(function (p) { return p.lane === li && Math.abs(p.x - x) < MIN_GAP; });
+        if (!clash) { lane = li; break; }
+        lane = (li + 1) % laneOffsets.length;
+      }
+      placed.push({ x: x, lane: lane });
+      var y = axisY + laneOffsets[lane];
+
+      svg.appendChild(el("line", { x1: x, y1: axisY, x2: x, y2: y, stroke: "rgba(46,58,51,0.25)", "stroke-width": 1 }));
+
+      var g = el("g", { class: "bead", tabindex: 0, role: "button" });
+      g.setAttribute("aria-label", s.title + ", " + fmtDate(s));
+
+      var col = beadColor(s);
+      g.appendChild(el("circle", {
+        class: "core", cx: x, cy: y, r: 7,
+        fill: s.exact ? col : "#FBF9F2",
+        stroke: s.exact ? shade(col, 0.65) : col,
+        "stroke-width": s.exact ? 1 : 2.2,
+        "stroke-dasharray": s.exact ? "" : "3 2"
+      }));
+
+      var maxChars = 22;
+      var short = s.title.length > maxChars ? s.title.slice(0, maxChars - 1) + "…" : s.title;
+      var label = el("text", { x: x, y: y + (lane % 2 === 0 ? -13 : 21), "text-anchor": "middle" });
+      label.textContent = short;
+      g.appendChild(label);
+
+      g.addEventListener("mouseenter", function (e) { showTip(s, e); });
+      g.addEventListener("mousemove", moveTip);
+      g.addEventListener("mouseleave", hideTip);
+      g.addEventListener("focus", function () {
+        var r = svg.getBoundingClientRect();
+        showTip(s, { clientX: r.left + x, clientY: r.top + y });
+      });
+      g.addEventListener("blur", hideTip);
+      g.addEventListener("click", function (e) { e.stopPropagation(); hideTip(); openViewer(s.id); });
+      g.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hideTip(); openViewer(s.id); }
+      });
+      svg.appendChild(g);
+    });
+
+    var hidden = db.souvenirs.length - visible.length;
+    if (hidden > 0) {
+      var info = el("text", { x: W - 10, y: bandsBottom + 20, "text-anchor": "end", fill: "#63705F", "font-size": "11", "font-family": "system-ui, sans-serif" });
+      info.textContent = hidden + " souvenir" + (hidden === 1 ? "" : "s") + " outside this view — zoom out or Fit all";
+      svg.appendChild(info);
+    }
+  }
+
+  function renderLegend() {
+    var lg = $("legend");
+    var html = '<span><span class="dot exact"></span>Filled bead: exact date</span>' +
+      '<span><span class="dot estimated"></span>Dashed bead: estimated date</span>';
+    db.chapters.forEach(function (c) {
+      html += '<span><span class="swatch" style="background:' + c.color + '"></span>' + esc(c.name) + "</span>";
+    });
+    lg.innerHTML = html;
+  }
+
+  function showChapterTip(c, e) {
+    tooltip.innerHTML = '<div class="t-title">' + esc(c.name) + "</div>" +
+      '<div class="t-date">' + esc(fmtChapterRange(c)) + "</div>";
+    tooltip.classList.add("visible");
+    moveTip(e);
+  }
+  function showTip(s, e) {
+    var names = peopleNames(s);
+    tooltip.innerHTML = '<div class="t-title">' + esc(s.title) + "</div>" +
+      '<div class="t-date">' + esc(fmtDate(s)) + "</div>" +
+      esc((s.content || "").slice(0, 160) + ((s.content || "").length > 160 ? "…" : "")) +
+      (names.length ? '<div class="t-people">With: ' + esc(names.join(", ")) + "</div>" : "");
+    tooltip.classList.add("visible");
+    moveTip(e);
+  }
+  function moveTip(e) {
+    var wrap = $("timelineWrap").getBoundingClientRect();
+    var x = e.clientX - wrap.left + 14;
+    var y = e.clientY - wrap.top + 14;
+    if (x + 300 > wrap.width) x = e.clientX - wrap.left - 304;
+    if (x < 0) x = 4;
+    tooltip.style.left = x + "px";
+    tooltip.style.top = y + "px";
+  }
+  function hideTip() { tooltip.classList.remove("visible"); }
+
+  /* zoom + pan */
+  function zoom(factor, centerRatio) {
+    var span = viewEnd - viewStart;
+    var newSpan = Math.max(5 * DAY, Math.min(span * factor, 300 * 365 * DAY));
+    var center = viewStart + span * centerRatio;
+    viewStart = center - newSpan * centerRatio;
+    viewEnd = viewStart + newSpan;
+    drawTimeline();
+  }
+  $("zoomIn").addEventListener("click", function () { zoom(0.6, 0.5); });
+  $("zoomOut").addEventListener("click", function () { zoom(1 / 0.6, 0.5); });
+  $("zoomFit").addEventListener("click", fitAll);
+
+  svg.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    var rect = svg.getBoundingClientRect();
+    var ratio = (e.clientX - rect.left) / rect.width;
+    zoom(e.deltaY > 0 ? 1.25 : 0.8, ratio);
+  }, { passive: false });
+
+  var drag = null;
+  var DRAG_THRESHOLD = 5; /* px of movement before panning starts, so clicks on beads always work */
+  svg.addEventListener("pointerdown", function (e) {
+    drag = { x: e.clientX, start: viewStart, end: viewEnd, moving: false, pid: e.pointerId };
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    if (!drag.moving) {
+      if (Math.abs(e.clientX - drag.x) < DRAG_THRESHOLD) return;
+      drag.moving = true;
+      svg.classList.add("dragging");
+      hideTip();
+      try { svg.setPointerCapture(drag.pid); } catch (err) {}
+    }
+    var rect = svg.getBoundingClientRect();
+    var dt = (drag.x - e.clientX) / rect.width * (drag.end - drag.start);
+    viewStart = drag.start + dt;
+    viewEnd = drag.end + dt;
+    drawTimeline();
+  });
+  function endDrag(e) {
+    if (drag && drag.moving) {
+      try { svg.releasePointerCapture(drag.pid); } catch (err) {}
+    }
+    drag = null;
+    svg.classList.remove("dragging");
+  }
+  svg.addEventListener("pointerup", endDrag);
+  svg.addEventListener("pointercancel", endDrag);
+  window.addEventListener("resize", drawTimeline);
+
+  /* ================= Sync (OneDrive via Microsoft Graph) ================= */
+  var SYNC_KEY = "my-memories.sync.v1";
+  var GRAPH_SCOPES = ["Files.ReadWrite.AppFolder"];
+  var GRAPH_BASE = "https://graph.microsoft.com/v1.0";
+  var PUSH_DEBOUNCE_MS = 2500;
+  var POLL_INTERVAL_MS = 60000;
+
+  var cfg = window.APP_CONFIG || {};
+  var msalInstance = null;
+
+  var syncState = {
+    phase: "unconfigured",
+    account: null,
+    lastError: null
+  };
+
+  function loadSyncMeta() {
+    try {
+      var raw = localStorage.getItem(SYNC_KEY);
+      if (!raw) return { lastSyncedHash: null, lastSyncedRemoteETag: null, lastSyncTime: null };
+      var parsed = JSON.parse(raw);
+      return {
+        lastSyncedHash: parsed.lastSyncedHash || null,
+        lastSyncedRemoteETag: parsed.lastSyncedRemoteETag || null,
+        lastSyncTime: parsed.lastSyncTime || null
+      };
+    } catch (e) { return { lastSyncedHash: null, lastSyncedRemoteETag: null, lastSyncTime: null }; }
+  }
+  function saveSyncMeta() {
+    try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncMeta)); } catch (e) {}
+  }
+  var syncMeta = loadSyncMeta();
+
+  /* small non-cryptographic hash — enough to notice "did anything change" */
+  function hashStr(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h * 0x01000193) >>> 0;
+    }
+    return h.toString(16);
+  }
+  function currentDbHash() {
+    return hashStr(JSON.stringify({ souvenirs: db.souvenirs, people: db.people, chapters: db.chapters }));
+  }
+
+  function redirectUri() {
+    return location.origin + location.pathname;
+  }
+  var redirectUriEl = $("redirectUriText");
+  if (redirectUriEl) redirectUriEl.textContent = redirectUri();
+  var copyRedirectBtn = $("copyRedirectBtn");
+  if (copyRedirectBtn) {
+    copyRedirectBtn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(redirectUri()).then(function () {
+          toast("Copied.");
+        }).catch(function () {
+          toast("Couldn't copy automatically — select and copy the address by hand.");
+        });
+      } else {
+        toast("Couldn't copy automatically — select and copy the address by hand.");
+      }
+    });
+  }
+
+  function HttpError(res) {
+    this.status = res.status;
+    this.message = "HTTP " + res.status + " " + res.statusText;
+  }
+  HttpError.prototype = Object.create(Error.prototype);
+
+  function describeAuthError(e) {
+    var raw = (e && (e.errorMessage || e.message || String(e))) || "Unknown error";
+    var hint = "";
+    if (/AADSTS9002326/.test(raw)) {
+      hint = "The redirect URI was registered as “Web” instead of “Single-page application” in Entra.";
+    } else if (/AADSTS700016/.test(raw)) {
+      hint = "The Client ID in config.js doesn't match any app registration.";
+    } else if (/AADSTS50011|redirect_uri_mismatch/i.test(raw)) {
+      hint = "The redirect URI Entra has on file doesn't match this site's exact address (check the trailing slash).";
+    }
+    return { message: hint || "Sign-in ran into a problem.", raw: raw };
+  }
+
+  function setSyncPhase(phase, err) {
+    syncState.phase = phase;
+    syncState.lastError = err || null;
+    renderSyncStatus();
+  }
+
+  function relTime(ms) {
+    if (!ms) return "never";
+    var s = Math.round((Date.now() - ms) / 1000);
+    if (s < 10) return "just now";
+    if (s < 60) return s + "s ago";
+    var m = Math.round(s / 60);
+    if (m < 60) return m + " min ago";
+    var h = Math.round(m / 60);
+    if (h < 24) return h + "h ago";
+    var d = Math.round(h / 24);
+    return d + "d ago";
+  }
+
+  function renderSyncStatus() {
+    var el2 = $("syncStatus");
+    if (!el2) return;
+    var p = syncState.phase;
+    var lines = {
+      "unconfigured": "Sync isn't set up yet. Paste a Client ID into config.js to turn it on.",
+      "signed-out": "Not signed in. Your memories are only on this device until you sign in.",
+      "ready": "Signed in" + (syncState.account ? " as " + esc(syncState.account.username) : "") + ". Synced " + relTime(syncMeta.lastSyncTime) + ".",
+      "syncing": "Syncing…",
+      "offline": "Offline — your changes are saved on this device and will sync once you're back online.",
+      "needs-reauth": "Your sign-in needs to be refreshed before syncing can continue.",
+      "error": "Something went wrong with sync."
+    };
+    el2.textContent = lines[p] || "";
+    el2.className = "sync-status sync-" + p;
+
+    var signInBtn = $("signInBtn"), signOutBtn = $("signOutBtn"),
+        reauthBtn = $("reauthBtn"), syncNowBtn = $("syncNowBtn");
+    if (signInBtn) signInBtn.hidden = (p !== "signed-out");
+    if (signOutBtn) signOutBtn.hidden = (p === "signed-out" || p === "unconfigured");
+    if (reauthBtn) reauthBtn.hidden = (p !== "needs-reauth");
+    if (syncNowBtn) syncNowBtn.hidden = !(p === "ready" || p === "offline" || p === "error");
+
+    var details = $("syncErrorDetails");
+    if (details) {
+      if (syncState.lastError) {
+        details.hidden = false;
+        $("syncErrorMsg").textContent = syncState.lastError.message;
+        $("syncErrorRaw").textContent = syncState.lastError.raw;
+      } else {
+        details.hidden = true;
+      }
+    }
+  }
+
+  function initMsal() {
+    if (!window.msal || !cfg.clientId || cfg.clientId.indexOf("PASTE-YOUR") === 0) {
+      setSyncPhase("unconfigured");
+      return;
+    }
+    try {
+      msalInstance = new msal.PublicClientApplication({
+        auth: {
+          clientId: cfg.clientId,
+          authority: "https://login.microsoftonline.com/consumers",
+          redirectUri: redirectUri(),
+          postLogoutRedirectUri: redirectUri(),
+          navigateToLoginRequestUrl: true
+        },
+        cache: {
+          cacheLocation: "localStorage",
+          storeAuthStateInCookie: false
+        }
+      });
+    } catch (e) {
+      setSyncPhase("error", describeAuthError(e));
+      return;
+    }
+
+    msalInstance.initialize().then(function () {
+      return msalInstance.handleRedirectPromise();
+    }).then(function () {
+      var account = msalInstance.getActiveAccount();
+      if (!account) {
+        var all = msalInstance.getAllAccounts();
+        if (all.length) { msalInstance.setActiveAccount(all[0]); account = all[0]; }
+      }
+      if (account) {
+        syncState.account = account;
+        setSyncPhase("ready");
+        afterSignIn();
+      } else {
+        setSyncPhase("signed-out");
+      }
+    }).catch(function (e) {
+      setSyncPhase("error", describeAuthError(e));
+    });
+  }
+
+  function signIn() {
+    if (!msalInstance) return;
+    msalInstance.loginRedirect({ scopes: GRAPH_SCOPES }).catch(function (e) {
+      setSyncPhase("error", describeAuthError(e));
+    });
+  }
+  function signOut() {
+    if (!msalInstance) return;
+    stopPolling();
+    msalInstance.logoutRedirect({ account: syncState.account }).catch(function (e) {
+      setSyncPhase("error", describeAuthError(e));
+    });
+  }
+  function signOutAndClear() {
+    if (!confirm("This signs you out and deletes every souvenir, person and chapter stored on THIS device. Your OneDrive copy is not touched. Continue?")) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(SYNC_KEY);
+    } catch (e) {}
+    if (msalInstance && syncState.account) {
+      msalInstance.logoutRedirect({ account: syncState.account }).catch(function () { location.reload(); });
+    } else {
+      location.reload();
+    }
+  }
+
+  function getToken() {
+    if (!msalInstance) return Promise.reject(new Error("not-signed-in"));
+    var account = msalInstance.getActiveAccount();
+    if (!account) return Promise.reject(new Error("not-signed-in"));
+    return msalInstance.acquireTokenSilent({ scopes: GRAPH_SCOPES, account: account })
+      .then(function (r) { return r.accessToken; })
+      .catch(function (e) {
+        if (window.msal && e instanceof msal.InteractionRequiredAuthError) {
+          setSyncPhase("needs-reauth", describeAuthError(e));
+        }
+        throw e;
+      });
+  }
+
+  function fileSegment() {
+    return encodeURIComponent((cfg.fileName || "my-memories-data.json"));
+  }
+  function graphFetch(path, options) {
+    return getToken().then(function (token) {
+      options = options || {};
+      var headers = {};
+      for (var k in (options.headers || {})) headers[k] = options.headers[k];
+      headers.Authorization = "Bearer " + token;
+      options.headers = headers;
+      return fetch(GRAPH_BASE + path, options);
+    });
+  }
+  function graphGetMeta() {
+    return graphFetch("/me/drive/special/approot:/" + fileSegment());
+  }
+  function graphGetContent() {
+    return graphFetch("/me/drive/special/approot:/" + fileSegment() + ":/content");
+  }
+  function graphPutContent(jsonText) {
+    return graphFetch("/me/drive/special/approot:/" + fileSegment() + ":/content", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: jsonText
+    });
+  }
+
+  function pushLocal() {
+    var payload = JSON.stringify({ version: 2, souvenirs: db.souvenirs, people: db.people, chapters: db.chapters });
+    return graphPutContent(payload).then(function (res) {
+      if (!res.ok) throw new HttpError(res);
+      return res.json();
+    }).then(function (item) {
+      syncMeta.lastSyncedHash = currentDbHash();
+      syncMeta.lastSyncedRemoteETag = item.eTag;
+      syncMeta.lastSyncTime = Date.now();
+      saveSyncMeta();
+    });
+  }
+
+  function adoptRemote(text, eTag) {
+    var parsed;
+    try { parsed = JSON.parse(text); } catch (e) { throw new Error("The file in OneDrive isn't valid JSON."); }
+    db = {
+      souvenirs: (Array.isArray(parsed.souvenirs) ? parsed.souvenirs : []).map(normalizeSouvenir),
+      people: Array.isArray(parsed.people) ? parsed.people : [],
+      chapters: Array.isArray(parsed.chapters) ? parsed.chapters : []
+    };
+    db.souvenirs.sort(byDate);
+    if (persistent) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, souvenirs: db.souvenirs, people: db.people, chapters: db.chapters }));
+      } catch (e) {}
+    } else {
+      memoryStore = db;
+    }
+    syncMeta.lastSyncedHash = currentDbHash();
+    syncMeta.lastSyncedRemoteETag = eTag;
+    syncMeta.lastSyncTime = Date.now();
+    saveSyncMeta();
+    refreshAll();
+    fitAll();
+  }
+
+  function openConflictDialog(remoteText, remoteETag) {
+    return new Promise(function (resolve) {
+      var remoteParsed;
+      try { remoteParsed = JSON.parse(remoteText); } catch (e) { remoteParsed = { souvenirs: [], people: [], chapters: [] }; }
+      $("conflictLocalCount").textContent = db.souvenirs.length + " souvenirs, " + db.people.length + " people, " + db.chapters.length + " chapters";
+      $("conflictRemoteCount").textContent = (remoteParsed.souvenirs || []).length + " souvenirs, " + (remoteParsed.people || []).length + " people, " + (remoteParsed.chapters || []).length + " chapters";
+
+      var dlg = $("conflictDialog");
+      var keepLocalBtn = $("conflictKeepLocal");
+      var keepRemoteBtn = $("conflictKeepRemote");
+
+      function cleanup() {
+        keepLocalBtn.removeEventListener("click", onLocal);
+        keepRemoteBtn.removeEventListener("click", onRemote);
+        dlg.close();
+      }
+      function onLocal() {
+        cleanup();
+        pushLocal().then(resolve).catch(function (e) { handleSyncError(e); resolve(); });
+      }
+      function onRemote() {
+        cleanup();
+        try { adoptRemote(remoteText, remoteETag); } catch (e) { handleSyncError(e); }
+        resolve();
+      }
+      keepLocalBtn.addEventListener("click", onLocal);
+      keepRemoteBtn.addEventListener("click", onRemote);
+      dlg.showModal();
+    });
+  }
+
+  function handleSyncError(e) {
+    if (typeof navigator !== "undefined" && navigator.onLine === false) { setSyncPhase("offline"); return; }
+    if (e && e.message === "not-signed-in") { setSyncPhase("signed-out"); return; }
+    if (e && e.status === 401) { setSyncPhase("needs-reauth", { message: "Your sign-in has expired.", raw: "HTTP 401" }); return; }
+    if (syncState.phase === "needs-reauth") return; // already explained by getToken()
+    setSyncPhase("error", { message: "Sync couldn't complete.", raw: (e && (e.errorMessage || e.message || String(e))) || "Unknown error" });
+  }
+
+  var syncCycleRunning = false;
+  var syncCycleQueued = false;
+
+  function doSyncCycle() {
+    if (!msalInstance || !syncState.account) return;
+    if (syncCycleRunning) { syncCycleQueued = true; return; }
+    syncCycleRunning = true;
+    setSyncPhase("syncing");
+
+    graphGetMeta().then(function (metaRes) {
+      if (metaRes.status === 404) return pushLocal();
+      if (!metaRes.ok) throw new HttpError(metaRes);
+      return metaRes.json().then(function (meta) {
+        var localHash = currentDbHash();
+        var localDirty = localHash !== syncMeta.lastSyncedHash;
+        var remoteChanged = meta.eTag !== syncMeta.lastSyncedRemoteETag;
+
+        if (!remoteChanged) {
+          if (localDirty) return pushLocal();
+          syncMeta.lastSyncTime = Date.now();
+          saveSyncMeta();
+          return null;
+        }
+        return graphGetContent().then(function (contentRes) {
+          if (!contentRes.ok) throw new HttpError(contentRes);
+          return contentRes.text();
+        }).then(function (text) {
+          if (!localDirty) {
+            adoptRemote(text, meta.eTag);
+            return null;
+          }
+          return openConflictDialog(text, meta.eTag);
+        });
+      });
+    }).then(function () {
+      setSyncPhase("ready");
+    }).catch(function (e) {
+      handleSyncError(e);
+    }).then(function () {
+      syncCycleRunning = false;
+      if (syncCycleQueued) { syncCycleQueued = false; doSyncCycle(); }
+    });
+  }
+
+  var pushDebounceTimer = null;
+  function schedulePush() {
+    if (!msalInstance || !syncState.account) return;
+    clearTimeout(pushDebounceTimer);
+    pushDebounceTimer = setTimeout(doSyncCycle, PUSH_DEBOUNCE_MS);
+  }
+
+  var pollTimerHandle = null;
+  function startPolling() {
+    stopPolling();
+    pollTimerHandle = setInterval(function () { if (syncState.account) doSyncCycle(); }, POLL_INTERVAL_MS);
+  }
+  function stopPolling() {
+    if (pollTimerHandle) { clearInterval(pollTimerHandle); pollTimerHandle = null; }
+  }
+  function onFocusOrReconnect() {
+    if (syncState.account) doSyncCycle();
+  }
+  function afterSignIn() {
+    doSyncCycle();
+    startPolling();
+  }
+  window.addEventListener("focus", onFocusOrReconnect);
+  window.addEventListener("online", onFocusOrReconnect);
+
+  var signInBtnEl = $("signInBtn"), signOutBtnEl = $("signOutBtn"),
+      reauthBtnEl = $("reauthBtn"), syncNowBtnEl = $("syncNowBtn"),
+      signOutClearBtnEl = $("signOutClearBtn");
+  if (signInBtnEl) signInBtnEl.addEventListener("click", signIn);
+  if (signOutBtnEl) signOutBtnEl.addEventListener("click", signOut);
+  if (reauthBtnEl) reauthBtnEl.addEventListener("click", signIn);
+  if (syncNowBtnEl) syncNowBtnEl.addEventListener("click", function () { doSyncCycle(); });
+  if (signOutClearBtnEl) signOutClearBtnEl.addEventListener("click", signOutAndClear);
+
+  /* ---------- boot ---------- */
+  function updateHeaderCount() {
+    var n = db.souvenirs.length;
+    $("countNumber").textContent = n;
+    $("countWord").textContent = n === 1 ? "souvenir" : "souvenirs";
+  }
+
+  function refreshAll() {
+    updateHeaderCount();
+    renderLegend();
+    drawTimeline();
+    renderStory();
+    renderList();
+    checkAnniversaries();
+  }
+  db.souvenirs.sort(byDate);
+  updateHeaderCount();
+  renderLegend();
+  fitAll();
+  renderStory();
+  renderList();
+  checkAnniversaries();
+  renderSyncStatus();
+  initMsal();
+  if (!persistent) {
+    toast("Note: this browser is blocking local storage — memories will not survive closing the page. Use Export to save them.");
+  }
+})();
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
