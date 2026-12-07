@@ -12,6 +12,6 @@
 // secret, password, or anything private in here. The Client ID is not a
 // secret; it only identifies which app registration to use.
 window.APP_CONFIG = {
-  clientId: "PASTE-YOUR-CLIENT-ID-HERE",
+  clientId: "f467736e-033f-4d71-9752-99111a26f5d0",
   fileName: "my-memories-data.json"
 };
